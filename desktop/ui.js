@@ -45,7 +45,7 @@ const btn = (cmd, label, style = 'btn', hint = '') =>
 const mark = (id, n = 54) =>
   `<span class="mark ${id}" style="--mark:${n}px"><img alt="" src="${marks[id]}"></span>`
 const brand = () =>
-  `<div class="brand"><img src="${zLogo}" width="34" alt=""><span>Zkee <b>Switch</b></span></div>`
+  `<div class="brand"><img src="${zLogo}" width="34" alt=""><span>ZKee <b>Switch</b></span></div>`
 const sys = (os) => (os === 'darwin' ? 'macOS' : 'Windows')
 const user = () => esc(view.user.name || view.user.username)
 const money = (n) =>
@@ -83,7 +83,7 @@ const messages = {
   desktop_update_required: '当前版本已停止使用，请检查更新并安装新版。',
   network_error: `暂时无法连接 ${new URL(env.site).hostname}。请检查网络后重试。`,
   server_missing:
-    '测试站的桌面接口尚未就绪，请确认已发布支持 WorkBuddy 的新版 New API 和网页。',
+    '站点的桌面接口尚未就绪，请确认已发布支持 WorkBuddy 的新版 New API 和网页。',
   server_error: '网站服务暂时不可用，请稍后重试。',
   desktop_login_required: '设备授权已过期或被撤销，请重新登录 Zkee。',
   desktop_group_changed: '此分组已由其他操作更新，请刷新工作台后重试。',
@@ -167,7 +167,7 @@ function accountName() {
   return `<span class="avatar">${esc(Array.from(view.user.name || view.user.username)[0])}</span><span class="user-name">${user()}<small>${esc(view.user.username)}</small></span>${icon('ChevronsUpDown', 16)}`
 }
 function loginPage() {
-  return `<div class="login-page"><div class="login-top">${brand()}<div class="top-tools">${badge()}${themeButton()}${btn('website', icon('ExternalLink', 15) + '打开测试站', 'muted-link')}</div></div>
+  return `<div class="login-page"><div class="login-top">${brand()}<div class="top-tools">${badge()}${themeButton()}${btn('website', icon('ExternalLink', 15) + '打开官网', 'muted-link')}</div></div>
  <div class="login-wrap"><div class="login-box"><div class="login-art"></div><div class="login-body">
  <div class="login-icons">${apps.map((id) => mark(id, 50)).join('')}</div>
  <h1>登录 Zkee</h1><p>一次登录，配置 Codex、Claude 和 WorkBuddy。</p>
@@ -273,7 +273,7 @@ function settings() {
         `<div class="list-row"><h4 class="grow">${v}</h4><button class="switch" aria-label="${v}" aria-checked="${view.prefs[k]}" role="switch" data-action="pref:${k}"></button></div>`,
     )
     .join('')}
- <div class="list-row"><div class="grow"><h4>${env.productName} ${env.version}</h4><small>桌面版 · 本机加密备份 · 直连 ${new URL(env.site).hostname}</small></div>${btn('checkUpdates', icon('RefreshCw', 15) + '检查更新', 'btn tiny')}</div></div>`
+ <div class="list-row"><div class="grow"><h4>${env.productName} ${env.version}</h4><small>桌面版 · 本机加密备份 · 直连 ${new URL(env.endpoint).hostname}</small></div>${btn('checkUpdates', icon('RefreshCw', 15) + '检查更新', 'btn tiny')}</div></div>`
 }
 function help() {
   return `<div class="panel list-panel">${[

@@ -44,7 +44,7 @@ function details(id) {
       ['默认模型', g?.model || '—'],
       [
         '接口地址',
-        env.site +
+        env.endpoint +
           { codex: '/v1', claude: '', workbuddy: '/v1/chat/completions' }[id],
       ],
       ['专属密钥', s.blocked ? '不可用' : s.bound ? '已绑定本机' : '尚未创建'],

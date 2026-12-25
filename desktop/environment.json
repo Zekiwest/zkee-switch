@@ -1,7 +1,8 @@
 {
-  "id": "moon",
-  "label": "Moon 测试环境",
-  "site": "https://moon.zkee.ai",
-  "provider": "zkee_switch_moon",
-  "profileId": "bf22c4b6-f678-4cea-806e-eed90b0f39fe"
+  "id": "zkee",
+  "label": "ZKee 正式环境",
+  "site": "https://zkee.ai",
+  "endpoint": "https://api.zkee.ai",
+  "provider": "zkee_switch",
+  "profileId": "a4185814-2726-4ec1-b3f5-c4dcf53a0d68"
 }

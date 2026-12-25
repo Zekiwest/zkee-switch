@@ -13,8 +13,9 @@ const env = JSON.parse(
 const { version, productName } = JSON.parse(
   fs.readFileSync(path.join(base, 'package.json'), 'utf8'),
 )
-if (new URL(env.site).origin !== env.site || !env.site.startsWith('https://'))
-  throw Error('Expected an HTTPS origin')
+if (env.id !== 'zkee' || env.site !== 'https://zkee.ai' || env.endpoint !== 'https://api.zkee.ai' || productName !== 'ZKee Switch') {
+  throw Error('Unexpected production build configuration')
+}
 marks.workbuddy =
   'data:image/png;base64,' +
   fs.readFileSync(path.join(base, 'assets', 'workbuddy.png')).toString('base64')

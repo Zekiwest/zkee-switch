@@ -14,7 +14,7 @@ const { version } = require('../package.json')
 const labels = { codex: 'Codex', claude: 'Claude', workbuddy: 'WorkBuddy' }
 const apps = Object.keys(labels)
 const random = () => randomBytes(32).toString('hex')
-const { site, id: environment } = require('./environment.json')
+const { site } = require('./environment.json')
 function checkedState(data) {
   if (
     !data?.devices?.some((d) => d.current) ||
@@ -31,8 +31,8 @@ function checkedState(data) {
 class Vault {
   constructor(directory, storage) {
     this.storage = storage
-    this.file = path.join(directory, environment, 'switch.v1')
-    this.backups = path.join(directory, environment, 'history')
+    this.file = path.join(directory, 'switch.v1')
+    this.backups = path.join(directory, 'history')
     this.state = this.read(this.file) || {
       installation: random(),
       accounts: {},

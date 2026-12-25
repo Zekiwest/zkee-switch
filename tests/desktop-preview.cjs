@@ -111,7 +111,7 @@ async function capture() {
       await page.mouse.move(0, 0)
       await page.waitForTimeout(270)
       await page.screenshot({
-        path: 'release/Zkee-Switch-Moon-' + name + '.png',
+        path: 'release/Zkee-Switch-' + name + '.png',
       })
     }
     await page.locator('.login-body').waitFor()

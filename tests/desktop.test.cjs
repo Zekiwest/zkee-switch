@@ -78,8 +78,8 @@ for (const platform of ['win32', 'darwin']) {
       assert.ok(verify('codex', readAll(cfg.codex), 'gpt-sample', hash(key)))
       assert.match(next[0], /# local/)
       assert.equal(
-        toml.parse(next[0]).model_providers.zkee_switch_moon.base_url,
-        'https://moon.zkee.ai/v1',
+        toml.parse(next[0]).model_providers.zkee_switch.base_url,
+        'https://api.zkee.ai/v1',
       )
       assert.deepEqual(
         renderConfig('codex', next, { model: 'gpt-sample' }, key),
@@ -111,7 +111,7 @@ for (const platform of ['win32', 'darwin']) {
       })
       assert.equal(
         JSON.parse(output[0]).inferenceGatewayBaseUrl,
-        'https://moon.zkee.ai',
+        'https://api.zkee.ai',
       )
       assert.equal(JSON.parse(output[1]).entries.length, 2)
       assert.deepEqual(JSON.parse(output[3]).mcpServers, { test: {} })
@@ -168,7 +168,7 @@ for (const platform of ['win32', 'darwin']) {
       )
       assert.equal(
         parsed.models[1].url,
-        'https://moon.zkee.ai/v1/chat/completions',
+        'https://api.zkee.ai/v1/chat/completions',
       )
       assert.equal(parsed.models[1].apiKey, key)
       assert.equal(parsed.models[1].supportsToolCall, true)
@@ -216,9 +216,9 @@ test('WorkBuddy no implicit allowlist, fail closed on duplicate default, invalid
     assert.throws(() => renderConfig('workbuddy', [text], wb, key))
   }
 })
-test('Moon never loads the previous vault or overwrites previous provider settings', (t) => {
+test('production never loads the Moon vault or overwrites Moon provider settings', (t) => {
   const folderPath = folder(t)
-  const oldFile = path.join(folderPath, 'switch.v1')
+  const oldFile = path.join(folderPath, 'moon','switch.v1')
   write(oldFile, 'previous')
   const vault = new Vault(folderPath, {
     isEncryptionAvailable: () => true,
@@ -226,13 +226,13 @@ test('Moon never loads the previous vault or overwrites previous provider settin
     decryptString: () => assert.fail('read old vault'),
   })
   assert.equal(vault.state.secret, undefined)
-  assert.equal(vault.file, path.join(folderPath, 'moon', 'switch.v1'))
-  assert.equal(vault.backups, path.join(folderPath, 'moon', 'history'))
+  assert.equal(vault.file, path.join(folderPath, 'switch.v1'))
+  assert.equal(vault.backups, path.join(folderPath, 'history'))
   assert.equal(fs.readFileSync(oldFile, 'utf8'), 'previous')
-  const before = ['[model_providers.zkee_switch]\nname="previous"\n']
+  const before = ['[model_providers.zkee_switch_moon]\nname="previous"\n']
   const cfg = toml.parse(renderConfig('codex', before, wb, key)[0])
-  assert.equal(cfg.model_provider, 'zkee_switch_moon')
-  assert.equal(cfg.model_providers.zkee_switch.name, 'previous')
+  assert.equal(cfg.model_provider, 'zkee_switch')
+  assert.equal(cfg.model_providers.zkee_switch_moon.name, 'previous')
 })
 test('rollback on interrupted multi-file writes, invalid input and intervening edits', (t) => {
   const home = folder(t),
@@ -329,7 +329,7 @@ test('API never follows redirects, uses only the designated website and handles 
   await assert.rejects(
     api(
       async (url, request) => {
-        assert.equal(url, 'https://moon.zkee.ai/api/desktop/v1/state')
+        assert.equal(url, 'https://zkee.ai/api/desktop/v1/state')
         assert.equal(request.redirect, 'error')
         assert.equal(request.credentials, 'omit')
         return new Response('', { status: 401 })

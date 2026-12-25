@@ -49,11 +49,11 @@ function releaseFor(
     suffix = 'mac-' + (universal ? 'universal' : arch) + '.dmg'
   else throw Error('unsupported')
   // The administrator supplies a public repository name, never an executable URL.
-  const file = 'Zkee-Switch-Moon-' + latest + '-' + suffix
+  const file = 'Zkee-Switch-' + latest + '-' + suffix
   const url =
     'https://github.com/' +
     repository +
-    '/releases/download/v' +
+    '/releases/download/zkee-v' +
     latest +
     '/' +
     file

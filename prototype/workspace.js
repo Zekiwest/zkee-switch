@@ -5,24 +5,24 @@ const windows=`<svg width="15" height="15" viewBox="0 0 16 16" fill="#2079eb" ar
 const apple=`<img width="17" alt="" src="${marks.apple}">`
 const systems={win:{name:'Windows',title:'Windows 11',device:'我的电脑',icon:windows},mac:{name:'macOS',title:'macOS',device:'MacBook Pro',icon:apple}}
 const clients={
- codex:{name:'Codex',vendor:'OpenAI',endpoint:env.site+'/v1',protocol:'Responses API',source:'Microsoft Store',groups:[
+ codex:{name:'Codex',vendor:'OpenAI',endpoint:env.endpoint+'/v1',protocol:'Responses API',source:'Microsoft Store',groups:[
    ['GPT 标准组','1.0×','GPT-5.4','兼顾速度和质量，适合日常编程'],
    ['GPT 经济组','0.5×','GPT-5.4 mini','适合简单修改和高频问答'],
    ['GPT 高速组','1.5×','GPT-5.4','优先处理，适合复杂任务']
  ]},
- claude:{name:'Claude',vendor:'Anthropic',endpoint:env.site,protocol:'Messages API',source:'Claude 官网',groups:[
+ claude:{name:'Claude',vendor:'Anthropic',endpoint:env.endpoint,protocol:'Messages API',source:'Claude 官网',groups:[
    ['Claude 标准组','1.0×','Claude Sonnet 4.6','适合日常开发、文档和代码审查'],
    ['Claude 经济组','0.6×','Claude Haiku 4.5','适合快速问答和简单任务'],
    ['Claude 高阶组','2.0×','Claude Opus 4.6','适合复杂推理和大型项目']
  ]},
- workbuddy:{name:'WorkBuddy',vendor:'Tencent',endpoint:env.site+'/v1/chat/completions',protocol:'Chat Completions',source:'WorkBuddy 官网',groups:[
+ workbuddy:{name:'WorkBuddy',vendor:'Tencent',endpoint:env.endpoint+'/v1/chat/completions',protocol:'Chat Completions',source:'WorkBuddy 官网',groups:[
    ['通用对话组','1.0×','GPT-5.4','适合日常问答和办公任务'],
    ['轻量组','0.5×','DeepSeek Chat','适合高频问答和文档摘要'],
    ['编程组','1.2×','Qwen Coder','适合编写和修改代码']
  ]}
 }
 const ids=Object.keys(clients)
-const brand=()=>`<div class="brand"><img src="${zLogo}" alt="" width="34"><span>Zkee <b>Switch</b></span></div>`
+const brand=()=>`<div class="brand"><img src="${zLogo}" alt="" width="34"><span>ZKee <b>Switch</b></span></div>`
 const mark=(id,size=54)=>`<span class="mark ${id}" style="--mark:${size}px"><img src="${marks[id]}" alt=""></span>`
 const glyph=(name,tone='blue',size=18)=>`<span class="glyph ${tone}">${icon(name,size)}</span>`
 const nav={home:['LayoutGrid','工作台'],usage:['ChartNoAxesColumn','用量明细'],backups:['History','配置备份'],devices:['Laptop','设备管理'],help:['CircleHelp','帮助中心'],settings:['Settings','设置']}

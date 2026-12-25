@@ -47,7 +47,7 @@ test('only GitHub release assets for the correct OS and architecture are offered
   ]) {
     assert.equal(
       releaseFor(policy, os, arch).url,
-      'https://github.com/Example/client-downloads/releases/download/v0.12.0/Zkee-Switch-Moon-0.12.0-' +
+      'https://github.com/Example/client-downloads/releases/download/zkee-v0.12.0/Zkee-Switch-0.12.0-' +
         file,
     )
   }
@@ -78,7 +78,7 @@ test('mandatory policy survives restart and network failure, withdrawn by a vali
   let online = true,
     updates = policy
   const request = async (url, opts) => {
-    assert.equal(url, 'https://moon.zkee.ai/api/desktop/v1/version')
+    assert.equal(url, 'https://zkee.ai/api/desktop/v1/version')
     assert.equal(opts.headers['X-Zkee-Version'], version)
     assert.equal(opts.redirect, 'error')
     if (!online) throw Error('offline')

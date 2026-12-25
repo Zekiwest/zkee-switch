@@ -1,6 +1,6 @@
 {
-  "name": "zkee-switch-moon",
-  "productName": "Zkee Switch Moon",
+  "name": "zkee-switch",
+  "productName": "ZKee Switch",
   "version": "0.3.0",
   "private": true,
   "description": "Zkee Desktop application manager",
@@ -23,7 +23,7 @@
     "electron-builder": "26.18.0"
   },
   "build": {
-    "appId": "ai.zkee.switch.moon",
+    "appId": "ai.zkee.switch",
     "asar": true,
     "files": [
       "desktop/**/*",
@@ -46,6 +46,6 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true
     },
-    "artifactName": "Zkee-Switch-Moon-${version}-${os}-${arch}.${ext}"
+    "artifactName": "Zkee-Switch-${version}-${os}-${arch}.${ext}"
   }
 }

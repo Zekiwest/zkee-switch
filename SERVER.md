@@ -1,6 +1,6 @@
 # Zkee Switch 服务端接入
 
-此版本配套 Zkee Switch Moon 0.3.0。网站、管理接口和模型共用 `https://moon.zkee.ai`，测试站网关需在这个域名上直接转发以下路径，保留 Authorization 和流式响应。
+此版本配套 ZKee Switch 0.3.0。正式版登录与设备管理使用 `https://zkee.ai`，模型接口使用 `https://api.zkee.ai`，网关需保留 Authorization 和流式响应。
 
 | 用途 | 请求路径 |
 | --- | --- |
@@ -9,7 +9,7 @@
 | Claude Messages | `/v1/messages` |
 | WorkBuddy Chat Completions | `/v1/chat/completions` |
 
-本次只针对 Moon。测试通过后再按正式站实际部署确认域名，更新桌面端 `desktop/environment.json`、应用名称和安装标识并重新打包。正式版应保留独立的应用数据目录、设备凭证、配置标识和备份，不可将 Moon 设备凭证发往正式站。
+`main` 对应正式站，`moon` 对应测试站。正式版保留原应用 ID 和配置路径，独立于 Moon 的设备凭证和备份。不要跨环境复制设备凭证。
 
 ## 发布准备
 
@@ -22,22 +22,22 @@
 
 ## GitHub Releases
 
-更新策略保存在已有的 `options` 表中，键名为 `DesktopUpdatePolicy`。从 0.2.0 升级本功能无需新增表或列。首次启用桌面服务仍须完成前文的设备表迁移。更新策略默认为关闭，开发与测试均未上传安装包。
+更新策略保存在已有的 `options` 表中，键名为 `DesktopUpdatePolicy`。从 0.2.0 升级本功能无需新增表或列。首次启用桌面服务仍须完成前文的设备表迁移。更新策略默认为关闭。两个站点的策略分别保存在对应环境中。
 
 1. 使用独立的 GitHub 公开下载仓库 [199100214/zkee-switch-package](https://github.com/199100214/zkee-switch-package)。公开库只放说明和可公开分发的二进制安装包。保留客户端源代码、New API、补丁、环境配置和签名材料在私有环境中。GitHub 自动附带的源文件压缩包只包含该公开仓库内容。
-2. 确认 `package.json` 中的版本号。构建安装包，先签名并验证，再创建一个 GitHub Release。标签名必须为小写 `v` 加完整版本号，如 `v0.3.0`。将下表中实际构建的平台文件上传到同一个 Release 的 Assets。避免同一个版本重复替换文件。
+2. 确认 `package.json` 中的版本号。构建安装包，先签名并验证，再创建一个 GitHub Release。正式版标签名必须为 `zkee-v` 加完整版本号，如 `zkee-v0.3.0`。请选择 `main` 分支。`v0.3.0` 已用于 Moon 预发布版。将下表中实际构建的平台文件上传到同一个 Release 的 Assets。避免同一个版本重复替换文件。
 3. 用未登录浏览器确认下载链接可用。用超级管理员打开 `/system-settings/site/desktop-updates`，菜单位置为“系统设置 → 站点与品牌 → 桌面端更新”。填写仓库名 `199100214/zkee-switch-package`。只启用已有可下载安装包的系统。输入最新版及更新说明。后台按版本自动生成下载链接供试下载。
 4. 若只需提醒，最低可用版本留空。若需要强制更新，点“强制更新至最新版”，或将最低可用版本设为不高于最新版的指定值。比如最新版 0.3.2、最低版 0.3.1，0.3.0 必须升级，0.3.1 可稍后升级。试下载后勾选确认并保存。后台会拒绝过期页面覆盖他人刚保存的版本设置。
 5. 若下载异常，关闭对应系统的开关并保存，或清空最低版本改回普通提醒。用户在提示窗口点击“重新检查”即可同步。多实例部署需等待 New API 的选项同步，版本接口禁止被网关缓存。
 
-| 平台 | v0.3.0 对应的附件名 |
+| 平台 | zkee-v0.3.0 对应的附件名 |
 | --- | --- |
-| Windows x64 | `Zkee-Switch-Moon-0.3.0-win-x64.exe` |
-| Apple 芯片 | `Zkee-Switch-Moon-0.3.0-mac-arm64.dmg` |
-| Intel Mac | `Zkee-Switch-Moon-0.3.0-mac-x64.dmg` |
-| 勾选 Universal DMG 时 | `Zkee-Switch-Moon-0.3.0-mac-universal.dmg` |
+| Windows x64 | `Zkee-Switch-0.3.0-win-x64.exe` |
+| Apple 芯片 | `Zkee-Switch-0.3.0-mac-arm64.dmg` |
+| Intel Mac | `Zkee-Switch-0.3.0-mac-x64.dmg` |
+| 勾选 Universal DMG 时 | `Zkee-Switch-0.3.0-mac-universal.dmg` |
 
-分架构发布 Mac 版本时需同时上传两份 DMG。客户端直接打开 `https://github.com/199100214/zkee-switch-package/releases/download/v版本号/安装包文件名`。无需 GitHub 令牌，也不向 GitHub 发送设备凭证。部分网络环境可能无法下载，请先在用户所在网络试下载。此次测试包未配置代码签名，公开分发前建议完成 Windows 签名和 Apple Developer ID 签名、公证。
+分架构发布 Mac 版本时需同时上传两份 DMG。客户端直接打开 `https://github.com/199100214/zkee-switch-package/releases/download/zkee-v版本号/安装包文件名`。无需 GitHub 令牌，也不向 GitHub 发送设备凭证。部分网络环境可能无法下载，请先在用户所在网络试下载。公开分发前建议完成 Windows 签名和 Apple Developer ID 签名、公证。
 
 版本接口 `GET /api/desktop/v1/version` 会返回 `data.updates`。从 0.3.0 起客户端在启动和运行时读取策略，检查版本后才允许继续。收到的强制策略会保存在本机的加密存储中，网络失败不会解除限制。服务端同步校验授权请求中的版本和设备接口的 `X-Zkee-Version`，按已登记的平台判断。低于门槛时授权、读取状态、应用分组返回 HTTP 426。退出和撤销接口仍保留。版本号由客户端报告，不提供安装包真实性证明。
 

@@ -8,7 +8,7 @@ const { isDeepStrictEqual } = require('node:util')
 const toml = require('smol-toml')
 const {
   profileId,
-  site: endpoint,
+  endpoint,
   provider,
   id: environment,
 } = require('./environment.json')
@@ -209,7 +209,7 @@ function renderConfig(id, before, group, key) {
     doc.model_provider = provider
     doc.model = group.model
     doc.model_providers[provider] = {
-      name: 'Zkee Moon',
+      name: 'ZKee',
       base_url: endpoint + '/v1',
       wire_api: 'responses',
       requires_openai_auth: false,
@@ -242,7 +242,7 @@ function renderConfig(id, before, group, key) {
     throw Error('invalid_config')
   meta.entries = [
     ...(meta.entries || []).filter((it) => it?.id !== profileId),
-    { id: profileId, name: 'Zkee Switch Moon' },
+    { id: profileId, name: 'ZKee Switch' },
   ]
   meta.appliedId = profileId
   third.deploymentMode = normal.deploymentMode = '3p'

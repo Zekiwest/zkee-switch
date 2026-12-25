@@ -85,7 +85,7 @@ function completeLaunch(id){
  const c=clients[id],g=c.groups[active(id).group]
  log('start','已启动 '+c.name,g[0]);render()
  pop('启动预览',`<div class="centered">${mark(id,64)}<h3>${c.name} 已启动</h3><p>正式版会打开官方桌面应用。<br>关闭 Zkee 后仍可使用当前配置。</p></div>`+
- infoRows([['当前分组',g[0]+' · '+g[1]],['默认模型',g[2]],['连接方式','直连 '+new URL(env.site).hostname]])+hint('仅模拟启动，不会打开软件或发出请求。'),confirmBtn('close','返回工作台'))
+ infoRows([['当前分组',g[0]+' · '+g[1]],['默认模型',g[2]],['连接方式','直连 '+new URL(env.endpoint).hostname]])+hint('仅模拟启动，不会打开软件或发出请求。'),confirmBtn('close','返回工作台'))
 }
 // Jobs only commit state on completion. Closing the dialog cancels the simulation.
 function progress(title,steps,done,id='',each=590){

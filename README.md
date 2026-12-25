@@ -1,19 +1,19 @@
-# Zkee Switch Moon 0.3.0
+# ZKee Switch 0.3.0
 
-这是 Moon 测试版。登录、管理设备、充值入口和三个客户端的模型配置都使用 `https://moon.zkee.ai`。正式环境的登录凭证不会迁入。安装包可与旧版本并存，真正应用分组后会改变对应客户端的活动配置。测试结束前请先通过“配置备份”恢复接入前的版本，再撤销测试设备。
+`main` 为 ZKee 正式环境源码。登录、设备管理和充值使用 `https://zkee.ai`，模型调用使用 `https://api.zkee.ai`。需要测试环境时，请切换至 [moon 分支](https://github.com/199100214/zkee-switch/tree/moon)。测试版凭证与备份独立保存。两种版本会修改同一台电脑的应用活动配置，切换环境前请先恢复备份。
 
 桌面应用使用 Electron，复用已确认的工作台样式，参考 CC Switch v3.20.4 的直连配置格式。只管理官方桌面应用，不开启本地代理。
 
 ## 接入前
 
-1. 先发布配套的 New API 后端与网站授权页，按 [服务端接入说明](SERVER.md) 完成数据库迁移。测试站须同时开放网页、管理 API 和模型接口。客户端会检查服务端是否声明支持 WorkBuddy。
-2. Windows x64 安装包在 `release/Zkee-Switch-Moon-0.3.0-win-x64.exe`。当前为内部测试版，未签名。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
+1. 先发布配套的 New API 后端与网站授权页，按 [服务端接入说明](SERVER.md) 完成数据库迁移。正式站须同时开放网页、管理 API 和模型接口。客户端会检查服务端是否声明支持 WorkBuddy。
+2. Windows x64 构建路径为 `release/Zkee-Switch-0.3.0-win-x64.exe`。[正式版下载仓库](https://github.com/199100214/zkee-switch-package) 与源码独立。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
 3. 用户可以使用默认分组或手动选择分组。缺少应用时会在浏览器中打开官方下载地址，用户按系统提示完成安装。Zkee 在等待页面每隔约 4 秒检查一次，最长约 9 分钟，亦可立即检查。已有应用可跳过下载。首次配置前建议完全退出目标应用，避免与 CC Switch 同时写入。
 4. 应用配置后可从工作台启动。若目标应用正在运行，需要先退出再打开才能确保加载新配置。环境检测会检查设备授权、安装状态和本地文件，不会发送付费推理请求。官方应用版本变化、分组上游协议和实际可用模型仍需真机验证。
 
 ## 发布与强制更新
 
-从 0.3.0 起，客户端在启动时、运行期间每 10 分钟和重新获得焦点时检查 Moon 的更新设置。焦点检查间隔至少 1 分钟。也可从“设置 → 检查更新”手动检查。新版本应先在独立的公开 GitHub 仓库中发布，之后在 New API 超级管理员后台的“系统设置 → 站点与品牌 → 桌面端更新”填写仓库和版本。详见 [发布步骤](SERVER.md#github-releases)。
+从 0.3.0 起，客户端在启动时、运行期间每 10 分钟和重新获得焦点时检查 ZKee 的更新设置。焦点检查间隔至少 1 分钟。也可从“设置 → 检查更新”手动检查。新版本应先在独立的公开 GitHub 仓库中发布，之后在 New API 超级管理员后台的“系统设置 → 站点与品牌 → 桌面端更新”填写仓库和版本。详见 [发布步骤](SERVER.md#github-releases)。
 
 普通提醒可以稍后处理。低于最低版本时，桌面管理器会显示不可跳过的更新窗口。下载由系统浏览器完成，用户打开安装包进行升级。Windows 用同一应用标识覆盖安装。macOS 在“应用程序”中替换旧版。客户端不自动执行下载文件。
 
@@ -27,10 +27,10 @@
 
 ## 配置与恢复
 
-- Codex 使用 `CODEX_HOME` 或用户目录下的 `.codex/config.toml`，仅管理默认模型、默认供应商和独立的 `model_providers.zkee_switch_moon` 段。常见格式保留注释，复杂 TOML 可能重新序列化。不会打开或改写 `auth.json`。Windows 上识别 `OpenAI.Codex` 包，包括显示为 ChatGPT 的版本。
+- Codex 使用 `CODEX_HOME` 或用户目录下的 `.codex/config.toml`，仅管理默认模型、默认供应商和独立的 `model_providers.zkee_switch` 段。常见格式保留注释，复杂 TOML 可能重新序列化。不会打开或改写 `auth.json`。Windows 上识别 `OpenAI.Codex` 包，包括显示为 ChatGPT 的版本。
 - Claude Desktop 使用 `Claude-3p/configLibrary` 下独立的 Zkee Profile，在普通和 3P 配置里设置部署模式。Windows 目录位于 `LOCALAPPDATA`，macOS 位于 `~/Library/Application Support`。采用直连模式，不开启通配网络权限。
-- WorkBuddy 国内版使用 `~/.workbuddy/models.json`，也支持绝对路径 `WORKBUDDY_CONFIG_DIR`。写入完整的 `/v1/chat/completions` 地址和独立的专属密钥，只替换标有 `zkeeSwitch: "moon"` 的条目。默认模型 ID 与其他条目重名时取消写入，其他重复模型跳过。已有非空的可见模型列表会同步更新。首次使用请重启 WorkBuddy 并在模型列表选择 Zkee 对应模型。海外版 WorkBuddy AI 使用不同目录，当前不接管。
-- 为让官方应用在 Zkee 关闭后仍能工作，模型密钥会写入相应的客户端配置文件。不要分享配置文件。设备管理凭证和本地备份用操作系统提供的密钥加密，位于 Electron 用户数据目录的 `moon/switch.v1` 与 `moon/history` 中。管理后台不会接收原有本地配置。
+- WorkBuddy 国内版使用 `~/.workbuddy/models.json`，也支持绝对路径 `WORKBUDDY_CONFIG_DIR`。写入完整的 `/v1/chat/completions` 地址和独立的专属密钥，只替换标有 `zkeeSwitch: "zkee"` 的条目。默认模型 ID 与其他条目重名时取消写入，其他重复模型跳过。已有非空的可见模型列表会同步更新。首次使用请重启 WorkBuddy 并在模型列表选择 Zkee 对应模型。海外版 WorkBuddy AI 使用不同目录，当前不接管。
+- 为让官方应用在 Zkee 关闭后仍能工作，模型密钥会写入相应的客户端配置文件。不要分享配置文件。设备管理凭证和本地备份用操作系统提供的密钥加密，位于 Electron 用户数据目录的 `switch.v1` 与 `history` 中。管理后台不会接收原有本地配置。
 - 恢复操作会在保存当前版本后，还原备份时的整份文件。恢复受管分组需要该分组仍可用，并以当前用户的专属密钥为准。返回原配置不会自动注销专属密钥。卸载前如需完全退出 Zkee，先恢复原配置，再从设备管理撤销本机授权。仅退出登录会保留已配置应用的调用权限。
 
 ## 构建

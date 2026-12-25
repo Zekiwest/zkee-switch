@@ -27,7 +27,7 @@ let main,
   busy = false
 if (process.platform === 'win32')
   app.setAppUserModelId(
-    require('../package.json').build?.appId || 'ai.zkee.switch.moon',
+    require('../package.json').build?.appId || 'ai.zkee.switch',
   )
 function protect(win) {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
@@ -237,7 +237,7 @@ function create() {
     minWidth: 780,
     minHeight: 620,
     backgroundColor: manager.state.prefs.dark ? '#1e1e1e' : '#ffffff',
-    title: 'Zkee Switch Moon',
+    title: 'ZKee Switch',
     show: false,
     autoHideMenuBar: true,
     webPreferences: {

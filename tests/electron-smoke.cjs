@@ -93,14 +93,14 @@ server.api = async (fetch, secret, route, data) => {
 }
 app.on('session-created', (s) => {
   s.protocol.handle('https', async (req) => {
-    if (req.url === 'https://moon.zkee.ai/api/desktop/v1/version')
+    if (req.url === 'https://zkee.ai/api/desktop/v1/version')
       return Response.json({
         success: true,
         data: { protocol: 1, apps: ['codex', 'claude', 'workbuddy'], updates },
       })
     if (process.env.SWITCH_WEB_TEST_DIST) {
       const u = new URL(req.url)
-      if (u.origin !== 'https://moon.zkee.ai')
+      if (u.origin !== 'https://zkee.ai')
         return new Response('blocked', { status: 403 })
       if (u.pathname.startsWith('/api/')) {
         const now = Math.floor(Date.now() / 1000)
@@ -173,7 +173,7 @@ app.on('session-created', (s) => {
         },
       })
     }
-    if (req.url !== 'https://moon.zkee.ai/desktop-connect')
+    if (req.url !== 'https://zkee.ai/desktop-connect')
       return new Response('blocked', { status: 403 })
     return new Response(
       '<!doctype html><title>Offline fixture</title><p>授权</p>',
@@ -206,7 +206,7 @@ app.whenReady().then(async () => {
     )
   try {
     await visible('使用 Zkee 账号登录')
-    await visible('Moon 测试环境')
+    await visible('ZKee 正式环境')
     updates = {
       repository: 'example/switch',
       [process.platform]: {
@@ -231,7 +231,7 @@ app.whenReady().then(async () => {
     await visible('已在浏览器打开下载链接')
     assert.equal(
       external,
-      'https://github.com/example/switch/releases/download/v0.4.0/Zkee-Switch-Moon-0.4.0-' +
+      'https://github.com/example/switch/releases/download/zkee-v0.4.0/Zkee-Switch-0.4.0-' +
         (process.platform === 'win32'
           ? 'win-x64.exe'
           : 'mac-' + process.arch + '.dmg'),
@@ -259,7 +259,7 @@ app.whenReady().then(async () => {
             w !== win &&
             w.webContents
               .getURL()
-              .startsWith('https://moon.zkee.ai/desktop-connect'),
+              .startsWith('https://zkee.ai/desktop-connect'),
         ),
       'auth window',
     )
@@ -345,7 +345,7 @@ app.whenReady().then(async () => {
     )
     assert.ok(
       !fs
-        .readFileSync(path.join(base, 'moon', 'switch.v1'))
+        .readFileSync(path.join(base, 'switch.v1'))
         .includes('offline-fixture'),
     )
     await click('close')
@@ -355,7 +355,7 @@ app.whenReady().then(async () => {
       'light workspace',
     )
     await click('details:workbuddy')
-    await visible('https://moon.zkee.ai/v1/chat/completions')
+    await visible('https://api.zkee.ai/v1/chat/completions')
     await click('close')
     await click('setup:workbuddy')
     await visible('配置完成')
@@ -366,7 +366,7 @@ app.whenReady().then(async () => {
       ['gpt-4o', 'deepseek-chat'],
     )
     assert.equal(models()[0].apiKey, 'sk-offline-fixture-workbuddy')
-    assert.equal(models()[0].url, 'https://moon.zkee.ai/v1/chat/completions')
+    assert.equal(models()[0].url, 'https://api.zkee.ai/v1/chat/completions')
     assert.equal(
       await js("document.body.innerText.includes('offline-fixture')"),
       false,

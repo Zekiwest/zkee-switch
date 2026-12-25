@@ -3,7 +3,7 @@ const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const fs = require('node:fs')
-const dir = path.resolve(process.env.SWITCH_WEB_TEST_DIST || '.cache/moon-web')
+const dir = path.resolve(process.env.SWITCH_WEB_TEST_DIST || '.cache/zkee-web')
 async function run() {
   const browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || 'chrome',
@@ -40,7 +40,7 @@ async function run() {
     await page.route('**/*', async (route) => {
       const req = route.request(),
         url = new URL(req.url())
-      if (url.origin !== 'https://test.invalid') return route.abort()
+      if (url.origin !== 'https://zkee.ai') return route.abort()
       const p = url.pathname.replace(/\/$/, '')
       if (!p.startsWith('/api/')) {
         const file = path.join(dir, p)
@@ -94,7 +94,7 @@ async function run() {
       }
       await route.fulfill({ json: { success: true, message: '', data } })
     })
-    await page.goto('https://test.invalid/system-settings/site/desktop-updates')
+    await page.goto('https://zkee.ai/system-settings/site/desktop-updates')
     const repo = page.getByPlaceholder('owner/zkee-switch-releases')
     await repo.pressSequentially('example/zkee-switch-releases')
     assert.equal(await repo.inputValue(), 'example/zkee-switch-releases')
@@ -110,13 +110,13 @@ async function run() {
     const exe = page.locator('a[href*="releases/download/"]')
     assert.equal(
       await exe.getAttribute('href'),
-      'https://github.com/example/zkee-switch-releases/releases/download/v0.3.1/Zkee-Switch-Moon-0.3.1-win-x64.exe',
+      'https://github.com/example/zkee-switch-releases/releases/download/zkee-v0.3.1/Zkee-Switch-0.3.1-win-x64.exe',
     )
     assert.ok(await save.isDisabled())
     await page.locator('input[type=checkbox]').last().check()
     await page.mouse.move(10, 10)
     await page.waitForTimeout(300)
-    await page.screenshot({ path: 'release/Zkee-Switch-Moon-admin.png' })
+    await page.screenshot({ path: 'release/Zkee-Switch-admin.png' })
     await save.click()
     await page.waitForResponse(
       (r) => r.url().includes('/api/option') && r.request().method() === 'GET',
