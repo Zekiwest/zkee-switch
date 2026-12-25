@@ -358,7 +358,7 @@ app.whenReady().then(async () => {
       'light workspace',
     )
     await click('details:workbuddy')
-    await visible('https://api.zkee.ai/v1/chat/completions')
+    await visible('https://api.zkee.ai/v1/responses')
     await click('close')
     await click('setup:workbuddy')
     await visible('配置完成')
@@ -368,7 +368,10 @@ app.whenReady().then(async () => {
       ['gpt-4o', 'deepseek-chat'],
     )
     assert.equal(models()[0].apiKey, 'sk-offline-fixture-workbuddy')
-    assert.equal(models()[0].url, 'https://api.zkee.ai/v1/chat/completions')
+    assert.equal(models()[0].url, 'https://api.zkee.ai/v1/responses')
+    assert.equal(models()[0].api, 'openai-responses')
+    assert.equal(models()[1].url, 'https://api.zkee.ai/v1/chat/completions')
+    assert.equal(models()[1].api, undefined)
     assert.equal(
       await js("document.body.innerText.includes('offline-fixture')"),
       false,
@@ -382,6 +385,8 @@ app.whenReady().then(async () => {
       models().map((m) => m.id),
       ['qwen-turbo'],
     )
+    assert.equal(models()[0].url, 'https://api.zkee.ai/v1/chat/completions')
+    assert.equal(models()[0].api, undefined)
     assert.equal(group, 'cheap')
     await click('launch:workbuddy')
     await poll(() => launched === 'workbuddy', 'workbuddy launch')

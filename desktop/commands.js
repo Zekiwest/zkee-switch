@@ -43,9 +43,10 @@ function details(id) {
       ['分组', g?.label || '—'],
       ['默认模型', g?.model || '—'],
       [
-        '接口地址',
-        env.endpoint +
-          { codex: '/v1', claude: '', workbuddy: '/v1/chat/completions' }[id],
+        id === 'workbuddy' ? '默认模型接口' : '接口地址',
+        id === 'workbuddy'
+          ? s.endpoint || '—'
+          : env.endpoint + (id === 'codex' ? '/v1' : ''),
       ],
       ['专属密钥', s.blocked ? '不可用' : s.bound ? '已绑定本机' : '尚未创建'],
       [
@@ -60,7 +61,7 @@ function details(id) {
       hint(issue) +
       (id === 'workbuddy'
         ? hint(
-            '原有自定义模型会保留。重启 WorkBuddy 后，请在模型列表中选择 Zkee 模型。',
+            'GPT 和 Codex 使用 Responses，其他模型使用 Chat Completions。原有自定义模型会保留。配置后请重启 WorkBuddy。',
           )
         : '') +
       (id === 'codex' && view.platform === 'win32'

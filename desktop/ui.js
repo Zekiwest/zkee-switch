@@ -285,7 +285,7 @@ function help() {
     ],
     [
       '如何使用 WorkBuddy？',
-      '国内版 WorkBuddy 通过 models.json 连接。请重启应用，在模型列表选择 Zkee 下的分组模型。同名的其他模型会保留，默认模型重名时请换组。',
+      '国内版 WorkBuddy 通过 models.json 连接。GPT 和 Codex 使用 Responses。旧版配置请重新应用，重启 WorkBuddy 后选择 Zkee 模型。默认模型重名时请换组。',
     ],
     [
       '为什么只有部分模型？',

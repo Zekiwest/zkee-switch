@@ -7,6 +7,7 @@ const {
   write,
   verify,
   renderConfig,
+  workbuddyTarget,
   replaceAll,
   hash,
 } = require('./config.cjs')
@@ -196,6 +197,10 @@ class Manager {
     const base = { platform: this.system.platform, prefs: this.state.prefs }
     if (!this.remote) return base
     const status = Object.fromEntries(apps.map((id) => [id, this.check(id)]))
+    const rows = this.remote.catalog.workbuddy
+    const selected =
+      rows.find((row) => row.group === status.workbuddy.group) || rows[0]
+    if (selected) status.workbuddy.endpoint = workbuddyTarget(selected.model).url
     return {
       ...base,
       ...this.remote,

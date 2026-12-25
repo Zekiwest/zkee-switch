@@ -29,10 +29,11 @@ function switchGroup(id){
 }
 function detail(id){
  const c=clients[id],d=active(id),g=c.groups[d.group]
+ const responses=id==='workbuddy'&&/^(?:GPT-|Codex)/i.test(g[2])
  const restoreIndex=current().backups.findIndex(b=>b.id===id)
  pop(c.name+' 应用详情',
  `<div class="app-head">${mark(id,46)}<div><h3>${c.name}</h3><small>${c.vendor} · ${system().name}</small></div>${status(id)}</div>`+
- infoRows([['分组',g[0]+' · '+g[1]],['默认模型',g[2]],['连接方式','直连 · '+c.protocol],['接口地址',c.endpoint],['专属密钥',d.key?'已关联此设备':'配置时自动创建'],['下载来源',official(id)]])+
+ infoRows([['分组',g[0]+' · '+g[1]],['默认模型',g[2]],['连接方式','直连 · '+(responses?'Responses API':c.protocol)],['接口地址',responses?env.endpoint+'/v1/responses':c.endpoint],['专属密钥',d.key?'已关联此设备':'配置时自动创建'],['下载来源',official(id)]])+
  (id==='codex'?hint((platform==='win'?'部分版本在开始菜单中显示为 ChatGPT。':'')+'无需登录官方账号，模型列表可能只显示部分选项。') :id==='workbuddy'?hint('国内版使用 models.json，保留已有模型。重启后在模型列表中选择 Zkee 模型。'):hint('使用 Claude 桌面版的第三方网关配置。切换后如果应用仍在运行，请重新打开。'))+
  (restoreIndex>=0?button('restore:'+restoreIndex,icon('History',16)+'恢复上一份配置','detail-link'):'')+
  (!d.installed?button('detect:'+id,icon('Monitor',16)+'模拟检测到已有安装','detail-link'):''),
