@@ -275,8 +275,15 @@ class Manager {
       return this.view()
     }
     // Parse existing files before any remote change. A malformed config stays intact.
-    if (selected)
-      renderConfig(id, snapshot?.files || before, selected, 'validation')
+    if (selected) {
+      try {
+        renderConfig(id, snapshot?.files || before, selected, 'validation')
+      } catch (err) {
+        if (id === 'workbuddy' && err.message === 'invalid_config')
+          throw Error('workbuddy_invalid_config')
+        throw err
+      }
+    }
     this.saveBefore(
       id,
       before,

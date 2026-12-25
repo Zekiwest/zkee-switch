@@ -94,6 +94,8 @@ const messages = {
   desktop_store_unavailable: '暂时无法读取账户或分组，请稍后重试。',
   workbuddy_conflict:
     'WorkBuddy 已有同名默认模型，原配置已保留。请选择其他分组，或在 WorkBuddy 中处理同名模型后重试。',
+  workbuddy_invalid_config:
+    '无法读取 WorkBuddy 的 models.json，原文件未改动。请检查模型列表是否为数组，以及每个模型是否都有 id。空列表 [] 可以直接使用。',
   invalid_config: '现有配置格式不正确，已停止修改。请检查配置文件。',
   config_changed: '其他程序刚刚修改了配置，已停止写入。请关闭应用后重试。',
   verify_failed: '当前配置与 Zkee 分组不一致，请先重新配置。',

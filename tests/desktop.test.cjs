@@ -190,6 +190,51 @@ for (const platform of ['win32', 'darwin']) {
     },
   )
 }
+test('WorkBuddy accepts empty installations and legacy arrays, then restores original bytes', (t) => {
+  const home = folder(t)
+  const paths = configPaths({ home, local: home, platform: 'win32' }).workbuddy
+  const other = { id: 'other', name: 'My provider', custom: { keep: true } }
+  for (const text of [
+    '[]',
+    '\uFEFF  []\r\n',
+    '',
+    'null',
+    '{}',
+    '{"models":null}',
+    JSON.stringify([other]),
+  ]) {
+    const before = [text]
+    write(paths[0], text)
+    const next = renderConfig('workbuddy', readAll(paths), wb, key)
+    replaceAll(paths, before, next)
+    const doc = JSON.parse(next[0])
+    assert.equal(doc.availableModels, undefined)
+    assert.ok(verify('workbuddy', readAll(paths), wb.model, hash(key)))
+    const switched = renderConfig(
+      'workbuddy',
+      readAll(paths),
+      { model: 'new' },
+      key,
+    )
+    replaceAll(paths, next, switched)
+    assert.ok(verify('workbuddy', readAll(paths), 'new', hash(key)))
+    if (text === JSON.stringify([other])) {
+      assert.deepEqual(doc.models[0], other)
+      assert.deepEqual(JSON.parse(switched[0]).models[0], other)
+      assert.equal(doc.models.filter((m) => m.id === 'other').length, 1)
+    }
+    replaceAll(paths, switched, before)
+    assert.deepEqual(readAll(paths), before)
+  }
+  assert.throws(
+    () => renderConfig('workbuddy', ['[{"id":"gpt-test"}]'], wb, key),
+    /workbuddy_conflict/,
+  )
+  assert.throws(
+    () => renderConfig('claude', [null, '[]', null, null], claude, key),
+    /invalid_config/,
+  )
+})
 test('WorkBuddy no implicit allowlist, fail closed on duplicate default, invalid config or modified endpoint', () => {
   for (const allowed of [undefined, []]) {
     const initial = [JSON.stringify({ availableModels: allowed })]
@@ -207,7 +252,12 @@ test('WorkBuddy no implicit allowlist, fail closed on duplicate default, invalid
     /workbuddy_conflict/,
   )
   for (const text of [
-    '[]',
+    '[null]',
+    '[{}]',
+    '["not a model"]',
+    'false',
+    '0',
+    '"wrong"',
     '{',
     '{"models":{}}',
     '{"models":[null]}',
