@@ -17,6 +17,9 @@ app.setPath('home', tmp)
 app.setPath('userData', base)
 app.setPath('sessionData', base)
 process.env.WORKBUDDY_CONFIG_DIR = path.join(tmp, 'workbuddy')
+const workfile = path.join(process.env.WORKBUDDY_CONFIG_DIR, 'models.json')
+fs.mkdirSync(process.env.WORKBUDDY_CONFIG_DIR)
+fs.writeFileSync(workfile, '[]')
 process.env.CODEX_HOME = path.join(tmp, 'codex')
 process.env.LOCALAPPDATA = path.join(tmp, 'local')
 const platform = require('../desktop/platform.cjs')
@@ -211,7 +214,7 @@ app.whenReady().then(async () => {
       repository: 'example/switch',
       [process.platform]: {
         latest: '0.4.0',
-        minimum: '0.3.1',
+        minimum: '0.4.0',
         notes: '测试强制更新',
       },
     }
@@ -359,7 +362,6 @@ app.whenReady().then(async () => {
     await click('close')
     await click('setup:workbuddy')
     await visible('配置完成')
-    const workfile = path.join(tmp, 'workbuddy', 'models.json')
     const models = () => JSON.parse(fs.readFileSync(workfile, 'utf8')).models
     assert.deepEqual(
       models().map((m) => m.id),
@@ -398,6 +400,25 @@ app.whenReady().then(async () => {
       ['gpt-4o', 'deepseek-chat'],
     )
     assert.equal(workgroup, 'chat')
+    await click('filter:workbuddy')
+    await js(
+      'Array.from(document.querySelectorAll(\'button[data-action^="backup:"]\')).at(-1).click()',
+    )
+    await visible('恢复 WorkBuddy 配置')
+    await js(
+      'document.querySelector(\'button[data-action^="restore:"]\').click()',
+    )
+    await poll(
+      () => fs.readFileSync(workfile, 'utf8') === '[]',
+      'recover original WorkBuddy array',
+    )
+    await poll(
+      () => js('!document.querySelector("dialog[open]")'),
+      'WorkBuddy restore closed',
+    )
+    console.log(
+      'PASS WorkBuddy setup from [], group switch and exact restore to []',
+    )
     for (const key of [
       'backups',
       'usage',

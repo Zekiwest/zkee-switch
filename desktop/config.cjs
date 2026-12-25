@@ -80,8 +80,15 @@ function write(file, text) {
     throw e
   }
 }
+function parseJsonValue(text) {
+  try {
+    return JSON.parse(text?.replace(/^\uFEFF/, '').trim() || '{}')
+  } catch {
+    throw Error('invalid_config')
+  }
+}
 function parseJson(text) {
-  const v = JSON.parse(text?.replace(/^\uFEFF/, '').trim() || '{}')
+  const v = parseJsonValue(text)
   if (!v || typeof v !== 'object' || Array.isArray(v))
     throw Error('invalid_config')
   return v
@@ -148,12 +155,16 @@ function formatCodex(text, doc) {
 }
 const workbuddyUrl = endpoint + '/v1/chat/completions'
 function workbuddyDocument(text) {
-  const doc = parseJson(text)
-  if (doc.models === undefined) doc.models = []
+  // WorkBuddy also initializes models.json as [] and accepts legacy model
+  // arrays. Only normalize the in-memory copy; backups retain the exact input.
+  const value = parseJsonValue(text)
+  const doc = Array.isArray(value) ? { models: value } : (value ?? {})
+  if (typeof doc !== 'object') throw Error('invalid_config')
+  doc.models ??= []
   if (
     !Array.isArray(doc.models) ||
     doc.models.some((m) => !m || typeof m.id !== 'string' || !m.id.trim()) ||
-    (doc.availableModels !== undefined && !Array.isArray(doc.availableModels))
+    (doc.availableModels != null && !Array.isArray(doc.availableModels))
   )
     throw Error('invalid_config')
   return doc
