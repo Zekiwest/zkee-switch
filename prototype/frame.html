@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Zkee Switch · 桌面端交互原型</title>
+<link rel="icon" href="@@LOGO@@">
+<style>@@STYLES@@</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="symbols" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">@@ICONS@@</svg>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const zLogo=document.querySelector('link[rel=icon]').href
+const env=@@ENV@@
+const marks=@@MARKS@@
+@@LANDSCAPE@@
+@@APP@@
+</script>
+<!--
+@@LICENSES@@
+-->
+</body>
+</html>

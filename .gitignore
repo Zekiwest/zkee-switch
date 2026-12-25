@@ -1,0 +1,15 @@
+node_modules/
+.cache/
+release/
+desktop/index.html
+Zkee-Switch.html
+Zkee-Switch.png
+tests/preview/
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.log
+.DS_Store

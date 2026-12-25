@@ -1,0 +1,51 @@
+{
+  "name": "zkee-switch-moon",
+  "productName": "Zkee Switch Moon",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Zkee Desktop application manager",
+  "author": "Zkee",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:electron": "node build.mjs && electron tests/electron-smoke.cjs",
+    "dist:win": "node build.mjs && electron-builder --win nsis --x64",
+    "dist:mac": "node build.mjs && electron-builder --mac dmg --arm64 --x64",
+    "dist:mac:universal": "node build.mjs && electron-builder --mac dmg --universal"
+  },
+  "dependencies": {
+    "smol-toml": "1.9.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ai.zkee.switch.moon",
+    "asar": true,
+    "files": [
+      "desktop/**/*",
+      "prototype/THIRD-PARTY.txt",
+      "NOTICE.txt"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.developer-tools"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "artifactName": "Zkee-Switch-Moon-${version}-${os}-${arch}.${ext}"
+  }
+}

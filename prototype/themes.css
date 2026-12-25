@@ -1,0 +1,438 @@
+/* Shared New API palette for the native UI and the offline demo. */
+:root {
+  --ink: oklch(0.145 0 0);
+  --sub: oklch(0.49 0 0);
+  --quiet: var(--sub);
+  --line: oklch(0.93 0 0);
+  --input: oklch(0.89 0 0);
+  --bg: white;
+  --card: white;
+  --popover: white;
+  --light: oklch(0.97 0 0);
+  --primary: oklch(0.13 0 0);
+  --on-primary: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0 0);
+  --accent: oklch(0.92 0 0);
+  --rail: oklch(0.975 0 0);
+  --rail-active: oklch(0.92 0 0);
+  --rail-ink: var(--ink);
+  --rail-line: var(--line);
+  --blue: var(--primary);
+  --tint: var(--secondary);
+  --blue-dark: color-mix(in oklch, var(--primary) 85%, var(--bg));
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: oklch(0.965 0 0);
+  --sub: oklch(0.78 0 0);
+  --bg: oklch(0.235 0 0);
+  --card: oklch(0.285 0 0);
+  --popover: oklch(0.305 0 0);
+  --primary: oklch(0.965 0 0);
+  --on-primary: oklch(0.155 0 0);
+  --light: oklch(0.305 0 0);
+  --secondary: oklch(0.335 0 0);
+  --accent: oklch(0.365 0 0);
+  --line: #ffffff1a;
+  --input: #ffffff2b;
+  --rail: oklch(0.225 0 0);
+  --rail-active: oklch(0.355 0 0);
+  --rail-ink: oklch(0.95 0 0);
+  --rail-line: #ffffff1c;
+}
+aside {
+  background: var(--rail);
+  border-color: var(--rail-line);
+  color: var(--rail-ink);
+}
+.nav-item {
+  color: inherit;
+  border-radius: 9px;
+}
+.nav-item:hover,
+.profile:hover,
+.icon-button:hover {
+  background: var(--secondary);
+  color: var(--ink);
+}
+.nav-item.active {
+  background: var(--rail-active);
+  color: var(--rail-ink);
+}
+.profile:hover {
+  background: transparent;
+}
+.platform-label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+.top-tools,
+.icon-button,
+.dialog-head .icon-button,
+.muted-link,
+.hint,
+.step,
+.login-hint,
+.group-label,
+.group-label span + span,
+.log-content span,
+.group-picker .icon,
+.group-picker small,
+.empty {
+  color: var(--sub);
+}
+.icon-button:hover,
+.muted-link:hover {
+  color: var(--ink);
+}
+.demo-tag,
+.identity .demo-tag,
+.status.gray {
+  color: var(--sub);
+  background: var(--secondary);
+}
+.mini-tag,
+.group-picker b {
+  color: var(--ink);
+  background: var(--secondary);
+}
+.bell i {
+  border-color: var(--bg);
+}
+.log-row + .log-row,
+.list-row + .list-row,
+details + details,
+.notice + .notice,
+td {
+  border-color: var(--line);
+}
+.panel,
+.client-card,
+.log-list,
+.login-box {
+  background: var(--card);
+  border-color: var(--line);
+}
+.client-card {
+  box-shadow: 0 1px 3px #00000008;
+  min-width: 0;
+}
+.btn,
+.group-picker,
+.option {
+  background: var(--card);
+  border-color: var(--input);
+  color: var(--ink);
+}
+.btn.square {
+  color: var(--sub);
+}
+.btn:hover,
+.group-picker:hover,
+.option:hover {
+  background: var(--light);
+  border-color: color-mix(in srgb, var(--sub) 55%, transparent);
+}
+.btn.primary {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: transparent;
+  box-shadow: 0 1px 2px #0001;
+}
+.btn.primary:hover {
+  background: var(--blue-dark);
+}
+.btn.soft {
+  color: var(--ink);
+  background: var(--secondary);
+  border-color: transparent;
+}
+.btn.soft:hover {
+  background: var(--accent);
+  border-color: transparent;
+}
+.btn.danger {
+  color: white;
+  background: #c73737;
+  border-color: transparent;
+}
+.btn.danger:hover {
+  background: #b63131;
+}
+.btn.danger-text {
+  color: #b43232;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--sub);
+}
+.option.picked {
+  border-color: var(--primary);
+  background: var(--light);
+  box-shadow: none;
+}
+.radio {
+  background: var(--card);
+  border-color: var(--sub);
+}
+.picked .radio:after,
+.switch[aria-checked='true']:before {
+  background: var(--on-primary);
+}
+.switch {
+  background: color-mix(in srgb, var(--sub) 55%, transparent);
+}
+.tabs,
+.track,
+.summary,
+th,
+dl,
+.identity,
+.login-desc {
+  background: var(--light);
+}
+.tabs button.chosen {
+  background: var(--card);
+}
+dialog {
+  background: var(--popover);
+  box-shadow:
+    0 14px 60px #0002,
+    0 0 0 1px var(--line);
+}
+dialog::backdrop {
+  background: #09090959;
+}
+#toast {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+#toast .icon {
+  color: inherit;
+}
+.login-icons .mark {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 4px 10px #0001;
+}
+.mark.workbuddy img {
+  width: 89%;
+  height: 89%;
+  object-fit: contain;
+}
+.login-body p {
+  font-size: 13px;
+}
+[data-theme='dark'] .login-page {
+  background: radial-gradient(ellipse at 50% 30%, #252c38, var(--bg) 69%);
+}
+[data-theme='dark'] .login-box {
+  box-shadow: 0 20px 65px #0003;
+}
+[data-theme='dark'] .login-art {
+  background-image: var(--night);
+}
+[data-theme='dark'] .hero {
+  background-color: #1c273c;
+  background-image: var(--night);
+  background-size: 100% 100%;
+  color: #fafcff;
+}
+[data-theme='dark'] .metric-label,
+[data-theme='dark'] .eye,
+[data-theme='dark'] .metric-value span {
+  color: #c5d3e7;
+}
+[data-theme='dark'] .topup {
+  background: #ffffff14;
+  border-color: #ffffff38;
+  color: #edf5ff;
+}
+[data-theme='dark'] .topup:hover {
+  background: #ffffff2b;
+}
+[data-theme='dark'] .status.good,
+[data-theme='dark'] .secure,
+[data-theme='dark'] .glyph.green,
+[data-theme='dark'] .glyph.teal {
+  background: #143d31;
+  color: #77e4b7;
+}
+[data-theme='dark'] .status.warn,
+[data-theme='dark'] .glyph.orange {
+  background: #48341b;
+  color: #ffca81;
+}
+[data-theme='dark'] .avatar,
+[data-theme='dark'] .glyph.blue {
+  background: #233753;
+  color: #a6c5ff;
+}
+[data-theme='dark'] .glyph.purple {
+  background: #372e56;
+  color: #c7b4ff;
+}
+[data-theme='dark'] .btn.danger-text {
+  color: #ff9696;
+}
+[data-theme='dark'] .tabs button.chosen {
+  background: var(--accent);
+}
+[data-theme='dark'] dialog::backdrop {
+  background: #0008;
+}
+[data-theme='dark'] .os img {
+  filter: invert(1);
+}
+.group-picker span,
+.group-label span + span {
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.group-label {
+  gap: 5px;
+}
+.group-label span:first-child,
+.group-picker small,
+.group-picker b {
+  flex-shrink: 0;
+}
+.group-picker {
+  gap: 7px;
+  padding-inline: 11px;
+}
+@media (min-width: 716px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.3vw, 20px);
+  }
+  .client-card {
+    padding: clamp(15px, 1.5vw, 23px);
+  }
+  .client-card h3 {
+    font-size: clamp(17px, 1.46vw, 21px);
+  }
+  .client-card .app-head {
+    gap: 10px;
+  }
+  .client-card .mark {
+    --mark: clamp(38px, 3.6vw, 52px) !important;
+  }
+  .status {
+    padding: 3px 8px;
+    gap: 5px;
+  }
+  .actions .btn {
+    padding-inline: 8px;
+  }
+  .actions .btn.square {
+    width: 40px;
+  }
+}
+@media (min-width: 716px) and (max-width: 1230px) {
+  .client-card {
+    padding: 15px 12px;
+  }
+  .client-card .mark {
+    --mark: 36px !important;
+  }
+  .client-card .app-head {
+    gap: 7px;
+  }
+  .client-card h3 {
+    font-size: 16px;
+  }
+  .client-card small {
+    font-size: 12px;
+  }
+  .status {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+  .group-label {
+    font-size: 12px;
+  }
+  .group-picker {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .group-picker b {
+    padding-inline: 4px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions .btn {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (min-width: 716px) and (max-width: 1090px) {
+  .group-picker b,
+  .status:before {
+    display: none;
+  }
+  .actions .btn.square {
+    width: 33px;
+  }
+}
+@media (min-width: 716px) and (max-width: 865px) {
+  .client-card .app-head {
+    position: relative;
+  }
+  .client-card .status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: transparent;
+    padding: 0;
+    line-height: 16px;
+  }
+  .client-card h3 {
+    font-size: 15px;
+  }
+  .client-card .app-head small {
+    font-size: 11px;
+  }
+  .actions .btn {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .actions .btn svg {
+    width: 15px;
+  }
+}
+@media (max-width: 715px) {
+  .tabs button {
+    padding-inline: 9px;
+  }
+  .theme-button {
+    width: 26px;
+  }
+  .login-top .brand span {
+    display: none;
+  }
+  [data-theme='dark'] .hero {
+    background-image:
+      linear-gradient(0deg, #1e304bfa 0%, #1e304bd0 48%, transparent 88%),
+      var(--night);
+    background-size:
+      100% 100%,
+      auto 100%;
+  }
+}
+@media (max-width: 380px) {
+  .tabs button {
+    padding-inline: 6px;
+  }
+  .demo svg,
+  .os svg,
+  .os img {
+    display: none;
+  }
+}
