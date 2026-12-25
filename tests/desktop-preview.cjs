@@ -67,7 +67,7 @@ async function capture() {
         status: {
           codex: { installed: true, configured: true, group: 'default' },
           claude: { installed: false, configured: false, group: 'default' },
-          workbuddy: { installed: true, configured: false, group: 'default' },
+          workbuddy: { installed: true, configured: false, group: 'default', endpoint: 'https://moon.zkee.ai/v1/responses' },
         },
         log: [
           {
@@ -130,8 +130,8 @@ async function capture() {
     await page.evaluate(() => {
       window.demoRelease = {
         current: env.version,
-        latest: '0.3.2',
-        minimum: '0.3.2',
+        latest: '0.3.3',
+        minimum: '0.3.3',
         mandatory: true,
         notes: '优化 WorkBuddy 的分组切换。\n修复部分设备配置恢复失败的问题。',
         platform: 'win32',

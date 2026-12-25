@@ -1,13 +1,14 @@
 # Zkee Switch 服务端接入
 
-此版本配套 Zkee Switch Moon 0.3.0。网站、管理接口和模型共用 `https://moon.zkee.ai`，测试站网关需在这个域名上直接转发以下路径，保留 Authorization 和流式响应。
+此版本配套 Zkee Switch Moon 0.3.2。网站、管理接口和模型共用 `https://moon.zkee.ai`，测试站网关需在这个域名上直接转发以下路径，保留 Authorization 和流式响应。
 
 | 用途 | 请求路径 |
 | --- | --- |
 | 网页授权与设备管理 | `/desktop-connect`、`/api/desktop/v1/*` |
 | Codex Responses | `/v1/responses` |
 | Claude Messages | `/v1/messages` |
-| WorkBuddy Chat Completions | `/v1/chat/completions` |
+| WorkBuddy GPT、Codex | `/v1/responses` |
+| WorkBuddy 其他对话模型 | `/v1/chat/completions` |
 
 本次只针对 Moon。测试通过后再按正式站实际部署确认域名，更新桌面端 `desktop/environment.json`、应用名称和安装标识并重新打包。正式版应保留独立的应用数据目录、设备凭证、配置标识和备份，不可将 Moon 设备凭证发往正式站。
 
@@ -45,28 +46,46 @@
 
 ## 分组与模型
 
-默认从该用户可选的普通分组和已启用的模型中匹配。跳过 `auto` 虚拟分组和 X5 票务专用组。默认优先 `default`，再考虑用户组及其他组。自动识别按模型名称筛选，不能保证上游协议一致。正式投放建议使用显式清单。
+### 后台管理
 
-可选环境变量 `ZKEE_DESKTOP_GROUPS` 接受 JSON，对应顺序就是推荐顺序。只会展示用户有权限且该模型确实已启用的行。提供清单后，缺少的应用或空数组不会发放密钥。示例分组和模型请替换为站内真实 ID。
+超级管理员进入「系统设置 → 站点与品牌 → 桌面端分组管理」或打开 `/system-settings/site/desktop-groups`。Moon 和正式站分别保存到各自数据库的 `options.DesktopGroupPolicy`，与桌面端更新策略分开。已有桌面服务升级此功能无需新增表、修改环境变量或重新打包 Zkee Switch 0.3.1。前端和 New API 后端需要一起上线。
+
+1. 选择 Codex、Claude 或 WorkBuddy 国内版。分组名称始终使用网站的真实分组名。后台只允许调整客户端展示顺序、选择主推荐和填写分组介绍。默认模型和基础倍率只读，实际倍率仍由原有计费设置决定。
+2. 拖动左侧手柄或用上下箭头排序。点击「设为主推荐」会将该组移至首位。首位即主推荐，调整首位也会改变主推荐。用户没有权限或模型不可用时，按顺序选取下一个可用组。
+3. 自定义介绍只在对应的桌面应用中显示。留空时沿用原分组介绍。页面不能新增、删除、隐藏或改名，也不会改变任何模型、权限或计费设置。
+4. 「保存更改」一次保存各应用的修改。「重置」放弃未保存的修改。「恢复默认顺序和介绍」再保存仅清除当前应用的展示设置。多人同时编辑时旧页面不能覆盖新配置。多节点部署需等待其他节点同步系统设置。
+5. 用户刷新客户端即可看到新列表。首次创建专属密钥时按推荐顺序选择。已选且仍可用的分组和已有密钥保持不变。
+
+### 可用分组的来源
+
+系统先按照网站权限和已启用模型生成分组列表，再应用桌面端排序和介绍。未列入排序配置的可用组自动追加到末尾，空数组恢复默认顺序。历史设置中的别名、隐藏状态和模型覆盖均会忽略。即使旧版环境变量中提供了 `label`，客户端也只显示网站分组名。
+
+没有设置 `ZKEE_DESKTOP_GROUPS` 时，从用户可选的普通分组和已启用的模型中自动匹配。排除 `auto` 虚拟分组、X5 票务专用组和未配置倍率的组。默认优先 `default`，再考虑用户组及其他组。后台展示全站候选，客户端按用户权限过滤。
+
+已使用 `ZKEE_DESKTOP_GROUPS` 的站点继续沿用原有部署清单、默认模型和介绍。缺少的应用或空数组不会发放新密钥。管理页面不能突破该清单。以下示例中的组名和模型请替换为站内真实 ID。
 
 ```json
 {
   "codex": [
-    {"group":"default","label":"GPT 标准组","model":"gpt-5.4","description":"日常开发"},
-    {"group":"vip","label":"GPT 进阶组","model":"gpt-5.4","description":"进阶开发"}
+    {"group":"default","model":"gpt-5.4","description":"日常开发"},
+    {"group":"vip","model":"gpt-5.4","description":"进阶开发"}
   ],
   "claude": [
-    {"group":"default","label":"Claude 标准组","model":"claude-sonnet-4-6"}
+    {"group":"default","model":"claude-sonnet-4-6"}
   ],
   "workbuddy": [
-    {"group":"default","label":"通用对话组","model":"gpt-5.4"}
+    {"group":"default","model":"gpt-5.4"}
   ]
 }
 ```
 
-如果已经设置了旧版的清单，需显式增加 `workbuddy` 数组，缺少此项时 WorkBuddy 将显示“暂无分组”。请为它选择支持 Chat Completions 和工具调用的模型。自动筛选会排除常见的图片、音频及 Codex 专用模型。客户端会保留本机其他自定义模型。配置和切组后请检查 WorkBuddy 的自定义模型菜单。
+### WorkBuddy 模型协议
 
-倍率始终来自当前用户在 New API 中的实际分组倍率。已配置的应用升级模型后，请在客户端刷新并重新应用。选择默认模型不会更改现有渠道的计费或路由。
+Zkee Switch 0.3.2 起按模型分别写入 `models.json`。GPT 和 Codex（含 `openai/` 前缀）写入 `api: "openai-responses"` 和完整的 `/v1/responses` 地址。其他对话模型保留 `/v1/chat/completions`。混合分组中各模型独立选择协议。后台与终端仍使用相同的分组、倍率和专属密钥。
+
+请确认上游渠道支持对应接口、流式响应和工具调用。服务端根据 Switch 版本，在授权、刷新和应用分组时向 0.3.2 及以上版本提供可用的 Codex 模型。低版本继续使用原有 Chat 兼容列表。这项兼容判断不会改变管理员设置的最低版本。
+
+从旧版升级后，在 Zkee Switch 的 WorkBuddy 卡片点「一键配置」或「重新配置」，再重启 WorkBuddy，选择 Zkee 模型。仅更新安装包不会改动原有模型文件。国内版 WorkBuddy 5.13.2 内置引擎已通过本地模拟服务验证。接口选择不能保证提示缓存命中，实际效果应以同一上游、同一模型、相同提示前缀的后续请求中 `usage.input_tokens_details.cached_tokens` 等上游统计为准。
 
 ## 授权与数据
 

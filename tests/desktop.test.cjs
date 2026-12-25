@@ -166,10 +166,10 @@ for (const platform of ['win32', 'darwin']) {
         parsed.models.map((m) => m.id),
         ['other', 'gpt-test', 'deepseek-chat'],
       )
-      assert.equal(
-        parsed.models[1].url,
-        'https://moon.zkee.ai/v1/chat/completions',
-      )
+      assert.equal(parsed.models[1].url, 'https://moon.zkee.ai/v1/responses')
+      assert.equal(parsed.models[1].api, 'openai-responses')
+      assert.equal(parsed.models[2].url, 'https://moon.zkee.ai/v1/chat/completions')
+      assert.equal(parsed.models[2].api, undefined)
       assert.equal(parsed.models[1].apiKey, key)
       assert.equal(parsed.models[1].supportsToolCall, true)
       assert.deepEqual(renderConfig('workbuddy', next, wb, key), next)
@@ -190,6 +190,39 @@ for (const platform of ['win32', 'darwin']) {
     },
   )
 }
+test('WorkBuddy picks the transport per model and upgrades old Chat entries on reapply', () => {
+  const group = {
+    model: 'gpt-5.4',
+    models: ['GPT-5-Codex', 'codex-mini-latest', 'openai/gpt-5', 'deepseek-chat', 'qwen-coder', 'glm-5'],
+  }
+  const current = renderConfig('workbuddy', ['[]'], group, key)
+  const doc = JSON.parse(current[0])
+  const responseUrl = 'https://moon.zkee.ai/v1/responses'
+  const chatUrl = 'https://moon.zkee.ai/v1/chat/completions'
+  for (const m of doc.models.slice(0, 4)) {
+    assert.equal(m.url, responseUrl)
+    assert.equal(m.api, 'openai-responses')
+  }
+  for (const m of doc.models.slice(4)) {
+    assert.equal(m.url, chatUrl)
+    assert.equal(m.api, undefined)
+  }
+  const check = () => verify('workbuddy', [JSON.stringify(doc)], group.model, hash(key))
+  assert.equal(check(), true)
+  delete doc.models[1].api
+  assert.equal(check(), false)
+  doc.models[1].api = 'openai-responses'
+  doc.models[1].url = chatUrl
+  assert.equal(check(), false)
+  for (const m of doc.models) {
+    delete m.api
+    m.url = chatUrl
+  }
+  assert.equal(check(), false)
+  const migrated = renderConfig('workbuddy', [JSON.stringify(doc)], group, key)
+  assert.deepEqual(migrated, current)
+  assert.equal(verify('workbuddy', migrated, group.model, hash(key)), true)
+})
 test('WorkBuddy accepts empty installations and legacy arrays, then restores original bytes', (t) => {
   const home = folder(t)
   const paths = configPaths({ home, local: home, platform: 'win32' }).workbuddy

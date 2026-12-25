@@ -153,7 +153,14 @@ function formatCodex(text, doc) {
   } catch {}
   return canonical
 }
-const workbuddyUrl = endpoint + '/v1/chat/completions'
+// WorkBuddy selects its request/stream codec from api, not from the URL.
+// Each model has its own transport, even in a mixed provider group.
+function workbuddyTarget(model) {
+  if (/^(?:openai\/)?(?:gpt-|codex(?:-|$))/i.test(model)) {
+    return { api: 'openai-responses', url: endpoint + '/v1/responses' }
+  }
+  return { url: endpoint + '/v1/chat/completions' }
+}
 function workbuddyDocument(text) {
   // WorkBuddy also initializes models.json as [] and accepts legacy model
   // arrays. Only normalize the in-memory copy; backups retain the exact input.
@@ -191,7 +198,7 @@ function renderWorkbuddy(text, group, key) {
       id,
       name: 'Zkee',
       vendor: 'Zkee',
-      url: workbuddyUrl,
+      ...workbuddyTarget(id),
       apiKey: key,
       supportsToolCall: true,
       zkeeSwitch: environment,
@@ -281,15 +288,19 @@ function verify(id, files, model, expectedKeyDigest) {
       const managed = doc.models.filter((m) => m.zkeeSwitch === environment)
       return (
         managed.some((m) => m.id === model) &&
-        managed.every(
-          (m) =>
-            m.url === workbuddyUrl &&
+        managed.every((m) => {
+          const target = workbuddyTarget(m.id)
+          return (
+            m.url === target.url &&
+            m.api === target.api &&
+            !m.useCustomProtocol &&
             m.supportsToolCall === true &&
             hash(m.apiKey) === expectedKeyDigest &&
             doc.models.filter((other) => other.id === m.id).length === 1 &&
             (!doc.availableModels?.length ||
-              doc.availableModels.includes(m.id)),
-        )
+              doc.availableModels.includes(m.id))
+          )
+        })
       )
     }
     if (id !== 'claude') return false
@@ -344,6 +355,7 @@ module.exports = {
   readAll,
   write,
   renderConfig,
+  workbuddyTarget,
   verify,
   replaceAll,
   profileId,

@@ -1,4 +1,4 @@
-# Zkee Switch Moon 0.3.1
+# Zkee Switch Moon 0.3.2
 
 这是 Moon 测试版。登录、管理设备、充值入口和三个客户端的模型配置都使用 `https://moon.zkee.ai`。正式环境的登录凭证不会迁入。安装包可与旧版本并存，真正应用分组后会改变对应客户端的活动配置。测试结束前请先通过“配置备份”恢复接入前的版本，再撤销测试设备。
 
@@ -7,7 +7,7 @@
 ## 接入前
 
 1. 先发布配套的 New API 后端与网站授权页，按 [服务端接入说明](SERVER.md) 完成数据库迁移。测试站须同时开放网页、管理 API 和模型接口。客户端会检查服务端是否声明支持 WorkBuddy。
-2. Windows x64 安装包在 `release/Zkee-Switch-Moon-0.3.1-win-x64.exe`。当前为内部测试版，未签名。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
+2. Windows x64 安装包在 `release/Zkee-Switch-Moon-0.3.2-win-x64.exe`。当前为内部测试版，未签名。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
 3. 用户可以使用默认分组或手动选择分组。缺少应用时会在浏览器中打开官方下载地址，用户按系统提示完成安装。Zkee 在等待页面每隔约 4 秒检查一次，最长约 9 分钟，亦可立即检查。已有应用可跳过下载。首次配置前建议完全退出目标应用，避免与 CC Switch 同时写入。
 4. 应用配置后可从工作台启动。若目标应用正在运行，需要先退出再打开才能确保加载新配置。环境检测会检查设备授权、安装状态和本地文件，不会发送付费推理请求。官方应用版本变化、分组上游协议和实际可用模型仍需真机验证。
 
@@ -27,11 +27,13 @@
 
 ## 配置与恢复
 
+0.3.2 让 WorkBuddy 的 GPT 和 Codex 模型直接使用 OpenAI Responses。其他对话模型继续使用 Chat Completions。旧版用户升级后请重新配置一次 WorkBuddy 并重启它。缓存命中取决于上游和请求内容。
+
 0.3.1 修复了 WorkBuddy 的空模型列表和旧版数组配置无法导入的问题。原文件只有 [] 时也可以直接点击「一键配置」，无需手动编辑或删除文件。恢复首次接入前的备份会还原原始格式。
 
 - Codex 使用 `CODEX_HOME` 或用户目录下的 `.codex/config.toml`，仅管理默认模型、默认供应商和独立的 `model_providers.zkee_switch_moon` 段。常见格式保留注释，复杂 TOML 可能重新序列化。不会打开或改写 `auth.json`。Windows 上识别 `OpenAI.Codex` 包，包括显示为 ChatGPT 的版本。
 - Claude Desktop 使用 `Claude-3p/configLibrary` 下独立的 Zkee Profile，在普通和 3P 配置里设置部署模式。Windows 目录位于 `LOCALAPPDATA`，macOS 位于 `~/Library/Application Support`。采用直连模式，不开启通配网络权限。
-- WorkBuddy 国内版使用 `~/.workbuddy/models.json`，也支持绝对路径 `WORKBUDDY_CONFIG_DIR`。写入完整的 `/v1/chat/completions` 地址和独立的专属密钥，只替换标有 `zkeeSwitch: "moon"` 的条目。默认模型 ID 与其他条目重名时取消写入，其他重复模型跳过。已有非空的可见模型列表会同步更新。首次使用请重启 WorkBuddy 并在模型列表选择 Zkee 对应模型。海外版 WorkBuddy AI 使用不同目录，当前不接管。
+- WorkBuddy 国内版使用 `~/.workbuddy/models.json`，也支持绝对路径 `WORKBUDDY_CONFIG_DIR`。按模型写入 `/v1/responses`（`api: "openai-responses"`）或 `/v1/chat/completions` 和独立的专属密钥，只替换标有 `zkeeSwitch: "moon"` 的条目。默认模型 ID 与其他条目重名时取消写入，其他重复模型跳过。已有非空的可见模型列表会同步更新。首次使用请重启 WorkBuddy 并在模型列表选择 Zkee 对应模型。海外版 WorkBuddy AI 使用不同目录，当前不接管。
 - 为让官方应用在 Zkee 关闭后仍能工作，模型密钥会写入相应的客户端配置文件。不要分享配置文件。设备管理凭证和本地备份用操作系统提供的密钥加密，位于 Electron 用户数据目录的 `moon/switch.v1` 与 `moon/history` 中。管理后台不会接收原有本地配置。
 - 恢复操作会在保存当前版本后，还原备份时的整份文件。恢复受管分组需要该分组仍可用，并以当前用户的专属密钥为准。返回原配置不会自动注销专属密钥。卸载前如需完全退出 Zkee，先恢复原配置，再从设备管理撤销本机授权。仅退出登录会保留已配置应用的调用权限。
 
