@@ -1,7 +1,7 @@
 {
   "name": "zkee-switch",
   "productName": "ZKee Switch",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Zkee Desktop application manager",
   "author": "Zkee",
@@ -24,6 +24,7 @@
   },
   "build": {
     "appId": "ai.zkee.switch",
+    "afterSign": "./scripts/mac-sign.cjs",
     "asar": true,
     "files": [
       "desktop/**/*",
@@ -38,7 +39,8 @@
     },
     "mac": {
       "icon": "assets/icon.png",
-      "category": "public.app-category.developer-tools"
+      "category": "public.app-category.developer-tools",
+      "gatekeeperAssess": false
     },
     "nsis": {
       "oneClick": false,

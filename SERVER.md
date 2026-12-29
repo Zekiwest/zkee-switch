@@ -1,6 +1,6 @@
 # Zkee Switch 服务端接入
 
-此版本配套 ZKee Switch 0.3.2。正式版登录与设备管理使用 `https://zkee.ai`，模型接口使用 `https://api.zkee.ai`，网关需保留 Authorization 和流式响应。
+此版本配套 ZKee Switch 0.3.3。正式版登录与设备管理使用 `https://zkee.ai`，模型接口使用 `https://api.zkee.ai`，网关需保留 Authorization 和流式响应。
 
 | 用途 | 请求路径 |
 | --- | --- |

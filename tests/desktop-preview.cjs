@@ -130,8 +130,8 @@ async function capture() {
     await page.evaluate(() => {
       window.demoRelease = {
         current: env.version,
-        latest: '0.3.3',
-        minimum: '0.3.3',
+        latest: '0.3.4',
+        minimum: '0.3.4',
         mandatory: true,
         notes: '优化 WorkBuddy 的分组切换。\n修复部分设备配置恢复失败的问题。',
         platform: 'win32',

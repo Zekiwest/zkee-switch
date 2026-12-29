@@ -16,7 +16,7 @@ const notes = `本版本连接 [ZKee 正式站](https://zkee.ai/)。
 | Mac（Apple 芯片） | Zkee-Switch-${version}-mac-arm64.dmg |
 | Mac（Intel 芯片） | Zkee-Switch-${version}-mac-x64.dmg |
 
-**签名提示**  Windows 和 macOS 安装包均未进行开发者代码签名，macOS 版本也未经过 Apple 公证。系统可能提示未知发布者或阻止打开。请核对下载来源和 SHA256SUMS.txt 中的校验值。
+**签名提示**  Windows 安装包未进行代码签名；macOS 安装包已完成应用包级 Ad-hoc 签名以保证资源封套完整，尚未经过 Apple Developer ID 签名与公证。Mac 首次打开若提示无法验证开发者，请前往“系统设置 → 隐私与安全性”点击“仍要打开”。请核对下载来源和 SHA256SUMS.txt 中的校验值。
 
 升级前请退出 ZKee Switch。Windows 可运行 EXE 覆盖安装，Mac 请打开对应的 DMG 并将应用拖入“应用程序”。`
 

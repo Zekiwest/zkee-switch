@@ -37,6 +37,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run dist:${{ matrix.target }}
+      - name: Verify macOS DMG bundle signatures
+        if: matrix.target == 'mac'
+        run: node scripts/mac-sign.cjs --verify-dmg release/Zkee-Switch-*-mac-*.dmg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Zkee-Switch-${{ matrix.target }}

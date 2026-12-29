@@ -1,4 +1,4 @@
-# ZKee Switch 0.3.2
+# ZKee Switch 0.3.3
 
 `main` 为 ZKee 正式环境源码。登录、设备管理和充值使用 `https://zkee.ai`，模型调用使用 `https://api.zkee.ai`。需要测试环境时，请切换至 [moon 分支](https://github.com/199100214/zkee-switch/tree/moon)。测试版凭证与备份独立保存。两种版本会修改同一台电脑的应用活动配置，切换环境前请先恢复备份。
 
@@ -7,7 +7,7 @@
 ## 接入前
 
 1. 先发布配套的 New API 后端与网站授权页，按 [服务端接入说明](SERVER.md) 完成数据库迁移。正式站须同时开放网页、管理 API 和模型接口。客户端会检查服务端是否声明支持 WorkBuddy。
-2. Windows x64 构建路径为 `release/Zkee-Switch-0.3.2-win-x64.exe`。[正式版下载仓库](https://github.com/199100214/zkee-switch-package) 与源码独立。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
+2. Windows x64 构建路径为 `release/Zkee-Switch-0.3.3-win-x64.exe`。[正式版下载仓库](https://github.com/199100214/zkee-switch-package) 与源码独立。登录时，网站会显示专属密钥授权说明。点击授权后客户端匹配本机已安装的应用和账户可用的分组。
 3. 用户可以使用默认分组或手动选择分组。缺少应用时会在浏览器中打开官方下载地址，用户按系统提示完成安装。Zkee 在等待页面每隔约 4 秒检查一次，最长约 9 分钟，亦可立即检查。已有应用可跳过下载。首次配置前建议完全退出目标应用，避免与 CC Switch 同时写入。
 4. 应用配置后可从工作台启动。若目标应用正在运行，需要先退出再打开才能确保加载新配置。环境检测会检查设备授权、安装状态和本地文件，不会发送付费推理请求。官方应用版本变化、分组上游协议和实际可用模型仍需真机验证。
 
@@ -27,6 +27,8 @@
 
 ## 配置与恢复
 
+0.3.3 修复了未配置 Apple Developer ID 证书时 macOS DMG 安装包缺失 `_CodeSignature/CodeResources` 资源封套、导致 Apple Silicon Mac 误报“应用已损坏”的问题，并在 CI 中新增 DMG 挂载与签名封套校验。
+
 0.3.2 让 WorkBuddy 的 GPT 和 Codex 模型直接使用 OpenAI Responses。其他对话模型继续使用 Chat Completions。旧版用户升级后请重新配置一次 WorkBuddy 并重启它。缓存命中取决于上游和请求内容。
 
 0.3.1 修复了 WorkBuddy 的空模型列表和旧版数组配置无法导入的问题。原文件只有 [] 时也可以直接点击「一键配置」，无需手动编辑或删除文件。恢复首次接入前的备份会还原原始格式。
@@ -41,7 +43,7 @@
 
 使用 Node.js 24 和 npm。运行 `npm ci`、`npm test`、`npm run test:electron`，然后用 `npm start` 启动，或在 Windows 上用 `npm run dist:win` 打包。若已安装本地 Electron，可在命令后追加 `-- --config.electronDist=node_modules/electron/dist`。原生窗口测试使用隔离目录、测试账号响应和仿真的应用启动器，不使用用户密钥。
 
-在 macOS 上运行 `npm run dist:mac` 构建 Apple Silicon 和 Intel DMG。用 `npm run dist:mac:universal` 可以单独构建通用版。仓库提供手动触发的 `.github/workflows/desktop.yml`。Windows 主机仅验证了 macOS 文件布局和配置逻辑，尚未在 Mac 上实测安装、钥匙串和应用启动。面向公众分发前，请配置 Windows 代码签名及 macOS Developer ID 签名和公证。
+在 macOS 上运行 `npm run dist:mac` 构建 Apple Silicon 和 Intel DMG。用 `npm run dist:mac:universal` 可以单独构建通用版。未配置开发者证书时，`scripts/mac-sign.cjs` 会在打包阶段自动执行由内向外的整包 Ad-hoc 签名并校验资源封套；配置 `CSC_LINK` 等开发者证书后自动切换为正式证书签名与公证。仓库提供手动触发的 `.github/workflows/desktop.yml`，构建后自动挂载 DMG 执行 `codesign --verify --deep --strict` 校验。面向公众分发前，请配置 Windows 代码签名及 macOS Developer ID 签名和公证。
 
 ## 离线交互原型
 
