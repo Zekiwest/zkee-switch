@@ -22,7 +22,7 @@ test('release assets match the updater and exclude other build files', async (t)
     const { file, url } = releaseFor(
       { repository: repo, [platform]: { latest: version } }, platform, arch, '0.0.0',
     )
-    assert.equal(url, 'https://github.com/199100214/zkee-switch-package/releases/download/' + tag + '/' + file)
+    assert.equal(url, 'https://github.com/' + repo + '/releases/download/' + tag + '/' + file)
     const folder = path.join(dir, 'Zkee-Switch-' + target)
     fs.mkdirSync(folder, { recursive: true })
     const asset = path.join(folder, file)

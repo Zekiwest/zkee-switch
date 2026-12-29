@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: '将正式版安装包发布到 199100214/zkee-switch-package'
+        description: '构建完成后自动发布到当前仓库 GitHub Releases'
         type: boolean
         default: true
       build_run_id:
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
-      contents: read
+      contents: write
     concurrency:
       group: zkee-switch-package-main
       cancel-in-progress: false
@@ -85,5 +85,6 @@ jobs:
           path: packages
       - name: Publish installers and SHA-256 checksums
         env:
-          GH_TOKEN: ${{ secrets.PACKAGE_RELEASE_TOKEN }}
+          GH_TOKEN: ${{ secrets.PACKAGE_RELEASE_TOKEN || github.token }}
+          PACKAGE_RELEASE_REPO: ${{ vars.PACKAGE_RELEASE_REPO || github.repository }}
         run: node .github/scripts/publish.cjs

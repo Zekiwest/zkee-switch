@@ -6,7 +6,10 @@ const { createHash } = require('node:crypto')
 const { version, name } = require('../../package.json')
 const { id } = require('../../desktop/environment.json')
 
-const repo = '199100214/zkee-switch-package'
+const repo =
+  process.env.PACKAGE_RELEASE_REPO ||
+  process.env.GITHUB_REPOSITORY ||
+  'Zekiwest/zkee-switch'
 const tag = 'zkee-v' + version
 const notes = `本版本连接 [ZKee 正式站](https://zkee.ai/)。
 
@@ -44,7 +47,7 @@ async function prepare(dir) {
 async function publish() {
   if (process.env.GITHUB_REF !== 'refs/heads/main') throw Error('只能从 main 发布')
   if (!process.env.GH_TOKEN)
-    throw Error('请在源码仓库配置 PACKAGE_RELEASE_TOKEN，授权下载仓库 Contents 读写权限')
+    throw Error('缺少 GH_TOKEN（Actions 中默认使用 github.token 发布到当前仓库 Releases）')
   const files = await prepare('packages')
   // gh uploads to a draft before publishing. Never overwrite a released asset.
   execFileSync('gh', [
@@ -52,7 +55,8 @@ async function publish() {
     '--title', 'ZKee Switch ' + version, '--notes', notes, ...files,
   ], { stdio: 'inherit' })
   const url = 'https://github.com/' + repo + '/releases/tag/' + tag
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '[下载 ZKee Switch ' + version + '](' + url + ')\n')
+  if (process.env.GITHUB_STEP_SUMMARY)
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '[下载 ZKee Switch ' + version + '](' + url + ')\n')
 }
 
 if (require.main === module)
