@@ -10,6 +10,15 @@ on:
         description: '复用已成功的 main 构建（可选，填写 Actions 运行 URL 中的数字 ID，留空重新打包）'
         type: string
         required: false
+      macos_runner:
+        description: 'macOS 构建节点（默认使用队列更空闲的 Intel 节点同时交叉打包并签名 arm64 与 x64）'
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-15
+          - macos-latest
 permissions:
   contents: read
 jobs:
@@ -22,7 +31,7 @@ jobs:
           - os: windows-latest
             target: win
             extension: exe
-          - os: macos-latest
+          - os: ${{ inputs.macos_runner || 'macos-26-intel' }}
             target: mac
             extension: dmg
     runs-on: ${{ matrix.os }}
